@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Elise Morgan · Product Builder</title>
+<meta name="description" content="Elise Morgan, product builder in B2B healthcare SaaS in Boulder, Colorado. Her story, experience and résumé, presented as a science fair tri-board.">
+<link rel="canonical" href="https://elisecmorgan.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://elisecmorgan.com/">
+<meta property="og:title" content="Elise Morgan · Product Builder">
+<meta property="og:description" content="Elise Morgan, product builder in B2B healthcare SaaS in Boulder, Colorado. Her story, experience and résumé, presented as a science fair tri-board.">
+<meta property="og:image" content="https://elisecmorgan.com/elise.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='2' fill='%237c1c25' transform='rotate(-6 16 16)'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='19' text-anchor='middle' fill='%23fff'%3EE%3C/text%3E%3C/svg%3E">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: two 48"x36" tri-boards (12/24/12 panels) stand on one long table against a blush wall.
+   A camera frames both boards, one board, or one panel; on phones a tapped panel opens in a reading sheet.
+   Look: grown-up science fair. Ink-outlined paper on offset color blocks, washi tape, a serif title. */
+:root {
+  color-scheme: light;
+  --wall: #ece5d9;
+  --wall-deep: #dcd2c3;
+  --board: #fbf8f3;
+  --ink: #4a1f1a;
+  --ink-soft: #6e5450;
+  --pencil: #92827b;
+  /* palette (Rooted Studio swatches, saturated): petal, merlot, fig, chartreuse, moss, mauve, blue, claret (token names kept from the first draft) */
+  --yellow: #cdb83a;   /* chartreuse */
+  --blue: #7fa3c9;     /* blue */
+  --green: #7d7a1c;    /* moss */
+  --red: #7c1c25;      /* claret */
+  --orange: #e9967f;   /* petal */
+  --purple: #8a2e22;   /* merlot */
+  --mauve: #d4767c;
+  --sage-ink: #5f5d10;
+  --apricot-ink: #7c1c25;
+  --table: #c9b597;
+  --table-edge: #a8916f;
+  --paper: #ffffff;
+  --sticky: #f6d5ca;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --f-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --f-body: "Figtree", "Segoe UI", system-ui, sans-serif;
+  --f-label: "Figtree", "Segoe UI", system-ui, sans-serif;
+  --f-type: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at 50% 25%, #f5f0e8 0%, var(--wall) 55%, var(--wall-deep) 100%) fixed, var(--wall);
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-x: clip;
+}
+a { color: var(--red); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--purple); outline-offset: 3px; border-radius: 6px; }
+
+/* ---------- header ---------- */
+.top {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 20px;
+  padding-block: 18px 6px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.top h1 { margin: 0; font-family: var(--f-display); font-weight: 400; font-size: 32px; line-height: 1; letter-spacing: -.01em; }
+.top p { margin: 0; font-family: var(--f-type); font-size: 12px; letter-spacing: .04em; color: var(--ink-soft); }
+
+/* ---------- stage & camera ---------- */
+.stage { position: relative; overflow: hidden; height: 70vh; }
+.world {
+  position: absolute; left: 0; top: 0;
+  width: 3540px; height: 1300px;
+  transform-origin: 0 0;
+  transition: transform .9s cubic-bezier(.6, 0, .2, 1);
+  will-change: transform;
+}
+.board {
+  position: absolute; top: 0; width: 1500px; height: 1125px;
+  perspective: 3200px; perspective-origin: 50% 45%;
+}
+.panels {
+  display: grid; grid-template-columns: 375px 750px 375px; height: 100%;
+  transform-style: preserve-3d;
+}
+.panel { position: relative; min-width: 0; }
+.wing { transform-style: preserve-3d; transition: transform .8s cubic-bezier(.5, 0, .2, 1); }
+.wing-l { transform-origin: right center; transform: rotateY(26deg); }
+.wing-r { transform-origin: left center; transform: rotateY(-26deg); }
+.board[data-focus="left"] .wing-l, .board[data-focus="right"] .wing-r { transform: rotateY(0deg); }
+.wing-l::before, .wing-r::before { /* foam-board thickness on the outer edge */
+  content: ""; position: absolute; top: 0; bottom: 0; width: 8px; background: #e2ddd3;
+}
+.wing-l::before { left: -8px; transform-origin: right center; transform: rotateY(-90deg); }
+.wing-r::before { right: -8px; transform-origin: left center; transform: rotateY(90deg); }
+
+.face {
+  height: 100%;
+  padding: 50px 30px 52px;
+  display: flex; flex-direction: column; gap: 26px;
+  background: var(--board);
+  box-shadow: 0 22px 26px -12px rgba(50, 25, 20, .3);
+}
+.wing-l .face { background: linear-gradient(90deg, var(--board) 85%, #f1ebe2); }
+.wing-r .face { background: linear-gradient(270deg, var(--board) 85%, #f1ebe2); }
+.center .face { padding-inline: 38px; }
+
+.world[data-mode="fair"] .board { cursor: zoom-in; }
+.world[data-mode="board"] .panel, .world[data-mode="panel"] .panel:not(.is-focus) { cursor: zoom-in; }
+.world[data-mode="board"] .panel:hover .face { outline: 3px dashed rgba(138, 46, 34, .5); outline-offset: -16px; }
+
+.table {
+  position: absolute; left: 0; right: 0; top: 1110px; height: 150px;
+  background: linear-gradient(#d9c8ad, var(--table) 70%, var(--table-edge) 70%);
+  border-radius: 6px;
+  box-shadow: 0 24px 0 rgba(50, 25, 20, .07);
+}
+.tent {
+  position: absolute; top: 1138px; width: 360px; height: 74px;
+  display: grid; place-items: center;
+  background: var(--paper); border: 2px solid var(--ink); border-radius: 3px;
+  font-family: var(--f-display); font-style: italic; font-size: 38px; line-height: 1;
+  box-shadow: 6px 6px 0 var(--red);
+  cursor: pointer; color: var(--ink);
+}
+
+/* ---------- board content (shared by the boards and the phone reader) ---------- */
+.content { display: contents; }
+.title {
+  margin: 0; text-align: center; text-wrap: balance;
+  font-family: var(--f-display); font-weight: 400; font-size: 96px; line-height: .9; letter-spacing: -.02em;
+}
+.title em { color: var(--purple); }
+.title::after { /* washi strip under the title */
+  content: ""; display: block; width: 180px; height: 18px; margin: 14px auto 0;
+  background: repeating-linear-gradient(-45deg, rgba(124,28,37,.72) 0 7px, rgba(255,255,255,.7) 7px 14px);
+  transform: rotate(-1.5deg);
+}
+.sheet {
+  /* a printed page glued onto a sheet of construction paper, each at its own slight angle */
+  --mat: var(--blue);
+  position: relative; z-index: 0;
+  padding: 18px 18px 16px;
+  margin: 11px;
+  transform: rotate(var(--r, 0deg));
+  min-width: 0;
+}
+.sheet::before { /* the printed page */
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: var(--paper);
+  box-shadow: 0 1px 1.5px rgba(50, 25, 20, .22), 0 3px 6px -3px rgba(50, 25, 20, .25);
+}
+.sheet::after { /* the colored paper behind it */
+  content: ""; position: absolute; inset: -11px; z-index: -2;
+  background: var(--grain), var(--mat);
+  transform: rotate(calc(var(--r, 0deg) * -1.4 + var(--mr, .4deg)));
+  box-shadow: 0 1px 1px rgba(50, 25, 20, .14), 0 8px 14px -6px rgba(50, 25, 20, .32);
+}
+.label {
+  display: inline-flex; align-items: center; gap: 9px; align-self: flex-start;
+  font-family: var(--f-type); font-weight: 500; font-size: 13px; line-height: 1;
+  letter-spacing: .14em; text-transform: uppercase; color: var(--ink);
+  margin: 0 0 -12px;
+}
+.label::before { content: ""; width: 11px; height: 11px; border-radius: 50%; background: var(--lc, var(--yellow)); border: 1.5px solid var(--ink); }
+.sheet h3 { margin: 0 0 6px; font-family: var(--f-type); font-weight: 500; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); }
+.sheet p { margin: 0 0 8px; }
+.sheet p:last-child { margin-bottom: 0; }
+.big { font-family: var(--f-display); font-size: 27px; line-height: 1.18; text-wrap: balance; }
+.facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.facts b { display: block; font-family: var(--f-type); font-weight: 500; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); }
+.todo { font-family: var(--f-body); font-size: 14px; color: var(--pencil); border: 1.5px dashed #c9b9b3; padding: 1px 8px; display: inline-block; border-radius: 999px; }
+.washi, .sticky::before {
+  content: ""; position: absolute; top: -12px; left: 50%; width: 86px; height: 22px; margin-left: -43px;
+  background: repeating-linear-gradient(-45deg, rgba(205,184,58,.85) 0 6px, rgba(255,255,255,.65) 6px 12px);
+  transform: rotate(-3deg);
+}
+.sticky {
+  position: relative;
+  background: var(--sticky); padding: 18px 14px 16px;
+  font-family: var(--f-body); font-size: 16px; line-height: 1.4; color: var(--ink);
+  transform: rotate(calc(var(--r, 0deg) * .6));
+  box-shadow: 0 1px 1px rgba(50,25,20,.12), 0 9px 12px -7px rgba(50, 25, 20, .35);
+}
+.washi { display: block; z-index: 2; }
+.sticky::before { background: repeating-linear-gradient(-45deg, rgba(124,28,37,.72) 0 6px, rgba(255,255,255,.65) 6px 12px); }
+.sticky small { display: block; margin-top: 6px; font-size: 13px; color: var(--pencil); }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.photo-row { display: grid; grid-template-columns: 210px 1fr; gap: 30px; align-items: start; }
+.stack { display: grid; gap: 26px; min-width: 0; }
+.polaroid { margin: 0; background: #fff; padding: 12px 12px 40px; transform: rotate(-3deg); box-shadow: 0 10px 18px -8px rgba(50,25,20,.35); position: relative; }
+.polaroid::before {
+  content: ""; position: absolute; top: -12px; left: 50%; width: 80px; height: 22px; margin-left: -40px; z-index: 1;
+  background: repeating-linear-gradient(-45deg, rgba(127,163,201,.9) 0 6px, rgba(255,255,255,.65) 6px 12px);
+  transform: rotate(4deg);
+}
+.polaroid .img {
+  aspect-ratio: 1; max-width: 100%; display: grid; place-items: center; text-align: center;
+  background: linear-gradient(135deg, #f3cfc2, #e9b3a2);
+  font-family: var(--f-display); font-style: italic; font-size: 20px; color: var(--ink-soft); padding: 10px;
+}
+.polaroid figcaption { position: absolute; bottom: 9px; left: 0; right: 0; text-align: center; font-family: var(--f-display); font-style: italic; font-size: 18px; }
+.email-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.email { font-family: var(--f-type); font-size: 13px; word-break: break-all; user-select: all; }
+.btn { font: 600 13px/1 var(--f-body); cursor: pointer; border: 1.5px solid var(--ink); background: #fff; color: var(--ink); padding: 7px 12px; border-radius: 999px; box-shadow: 2px 2px 0 var(--yellow); }
+.btn:active { transform: translate(2px, 2px); box-shadow: none; }
+.cta {
+  display: block; text-align: center; text-decoration: none;
+  font-family: var(--f-body); font-weight: 700; font-size: 18px; line-height: 1.15;
+  background: var(--purple); color: #fff; padding: 15px 12px 14px; border-radius: 999px;
+  border: 1.5px solid var(--ink); box-shadow: 5px 5px 0 var(--yellow);
+}
+.cta:hover { background: #6e2219; }
+.chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.chip { font-size: 14px; font-weight: 600; padding: 4px 11px; border-radius: 999px; background: var(--cc, #dbe7f4); border: 1px solid rgba(43,34,48,.18); }
+.timeline { list-style: none; margin: 0; padding: 0 0 0 24px; border-left: 1.5px solid var(--purple); display: grid; gap: 18px; }
+.timeline li { position: relative; }
+.timeline li::before { content: ""; position: absolute; left: -32px; top: 5px; width: 13px; height: 13px; border-radius: 50%; background: var(--yellow); border: 1.5px solid var(--ink); }
+.timeline .yr { font-family: var(--f-type); font-weight: 500; font-size: 13px; color: var(--purple); }
+.timeline .role { font-weight: 700; font-size: 18px; }
+.timeline p { margin: 2px 0 0; color: var(--ink-soft); }
+.rules { margin: 0; padding-left: 22px; display: grid; gap: 8px; }
+.exp { display: flex; flex-direction: column; gap: 6px; }
+.exp .no { font-family: var(--f-type); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); }
+.exp h4 { margin: 0; font-family: var(--f-display); font-weight: 400; font-size: 28px; line-height: 1.05; text-wrap: balance; }
+.exp p { margin: 0; font-size: 15px; color: var(--ink-soft); }
+.status { align-self: flex-start; margin-top: 4px; font-family: var(--f-type); font-weight: 500; font-size: 12px; letter-spacing: .06em; line-height: 1; padding: 6px 10px 5px; border-radius: 999px; border: 1.5px solid currentColor; }
+.status.done { color: var(--sage-ink); }
+.status.wip { color: var(--apricot-ink); }
+.status.next { color: var(--pencil); }
+.notebook { line-height: 28px; font-family: var(--f-body); font-size: 16px; padding: 14px 16px 14px 18px; }
+.notebook::before { background: repeating-linear-gradient(transparent 0 27px, #e6d6cf 27px 28px), var(--paper); }
+.notebook ul { margin: 0; padding-left: 18px; }
+.earlier { display: grid; gap: 10px; }
+
+/* cut-out letters, each glued onto its own square of colored paper */
+.cutout { margin: 4px 0 6px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px .45em; font-family: "DM Serif Display", var(--f-display); font-weight: 400; font-size: 62px; line-height: 1; }
+.cutout .word { display: inline-flex; gap: 6px; }
+.cutout .word span {
+  display: inline-grid; place-items: center; width: .86em; height: 1.06em; padding-top: .06em;
+  color: var(--lt, #fff); background: var(--grain), var(--c, var(--blue));
+  transform: rotate(var(--r, 0deg)) translateY(var(--y, 0));
+  box-shadow: 0 1px 1px rgba(50, 25, 20, .16), 0 7px 10px -5px rgba(50, 25, 20, .38);
+  text-shadow: 0 1px 1px rgba(50, 25, 20, .28);
+}
+.reader .cutout { font-size: 40px; }
+
+/* the combined board packs more onto its center panel */
+.dense { gap: 16px; padding-top: 36px; padding-bottom: 22px; }
+.dense .title { font-size: 84px; }
+.dense .title::after { margin-top: 10px; }
+.dense .photo-row { grid-template-columns: 160px 1fr; gap: 26px; }
+.dense .polaroid { padding: 10px 10px 34px; }
+.dense .stack { gap: 20px; }
+.dense .big { font-size: 22px; line-height: 1.18; }
+.dense .sheet { padding: 14px 16px 12px; margin: 10px; }
+.dense .timeline { gap: 8px; }
+.dense .timeline .role { font-size: 16px; }
+.dense .timeline p { font-size: 15px; }
+.dense .label + .grid3 { margin-top: 14px; }
+.dense .label + .sheet { margin-top: 18px; }
+.dense .sticky { font-size: 15px; padding: 16px 10px 12px; }
+
+/* ---------- controls ---------- */
+.controls {
+  position: sticky; bottom: 0; z-index: 20;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 14px;
+  padding-block: 12px calc(14px + env(safe-area-inset-bottom, 0px));
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  background: rgba(236, 229, 217, .94);
+  border-top: 1.5px solid rgba(43,34,48,.15);
+}
+.tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.tab {
+  font-family: var(--f-body); font-weight: 600; font-size: 15px; line-height: 1; cursor: pointer;
+  padding: 10px 15px 9px; border-radius: 999px;
+  border: 1.5px solid var(--ink); background: var(--paper); color: var(--ink); box-shadow: 3px 3px 0 var(--red);
+}
+.tab[aria-current="true"] { background: var(--ink); color: #fff; }
+.tab .n { font-family: var(--f-type); font-size: 12px; margin-right: 6px; opacity: .7; }
+.parts { display: flex; align-items: center; gap: 8px; }
+.minimap { display: flex; align-items: stretch; gap: 0; height: 40px; }
+.mm {
+  cursor: pointer; border: 1.5px solid var(--ink); background: var(--paper); padding: 0;
+  font-family: var(--f-type); font-size: 11px; color: var(--ink);
+}
+.mm-l { width: 32px; transform: perspective(120px) rotateY(24deg); transform-origin: right; border-right-width: 1px; }
+.mm-c { width: 64px; }
+.mm-r { width: 32px; transform: perspective(120px) rotateY(-24deg); transform-origin: left; border-left-width: 1px; }
+.mm[aria-pressed="true"] { background: var(--purple); color: #fff; }
+.mm:disabled, .whole:disabled { opacity: .4; cursor: default; }
+.whole { font: 600 13px/1 var(--f-body); cursor: pointer; padding: 10px 13px; border-radius: 999px; border: 1.5px solid var(--ink); background: var(--paper); color: var(--ink); box-shadow: 3px 3px 0 var(--red); }
+.arrow { width: 42px; height: 42px; border-radius: 50%; cursor: pointer; border: 1.5px solid var(--ink); background: var(--paper); color: var(--ink); font-size: 18px; line-height: 1; box-shadow: 3px 3px 0 var(--red); }
+.arrow:active, .tab:active, .whole:active { transform: translate(3px, 3px); box-shadow: none; }
+.hint { width: 100%; text-align: center; font-family: var(--f-type); font-size: 12px; color: var(--ink-soft); margin: 0; }
+
+/* ---------- phone reader ---------- */
+.reader {
+  position: fixed; inset: 0; z-index: 40; overflow-y: auto;
+  background: var(--wall);
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.reader-bar {
+  position: sticky; top: 0; z-index: 3; display: flex; align-items: center; gap: 8px;
+  padding-block: 10px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  background: rgba(236, 229, 217, .96); border-bottom: 1.5px solid rgba(43,34,48,.15);
+}
+.reader-bar strong { flex: 1; font-family: var(--f-display); font-size: 22px; font-weight: 400; line-height: 1.05; }
+.reader-body { padding-block: 18px 40px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.reader .face { height: auto; padding-inline: 20px; box-shadow: 0 8px 18px rgba(50,25,20,.18); }
+.reader .title { font-size: 58px; }
+.reader .grid2, .reader .grid3, .reader .photo-row { grid-template-columns: 1fr; }
+.reader .polaroid { max-width: 210px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .world, .wing { transition: none !important; }
+}
+</style>
+</head>
+<body>
+<header class="top" id="top">
+  <h1>Elise Morgan</h1>
+  <p>Product Builder · B2B healthcare SaaS · Boulder, CO</p>
+</header>
+
+<main class="stage" id="stage">
+  <div class="world" id="world" data-mode="board">
+    <div class="table" aria-hidden="true"></div>
+
+    <!-- ================= BOARD 1 ================= -->
+    <section class="board" data-i="0" style="left:120px" aria-label="Board 1: Meet Elise">
+      <div class="panels">
+        <div class="panel wing wing-l" data-part="left" data-name="Observations and materials">
+          <div class="face"><div class="content">
+            <span class="label">Meet Elise</span>
+            <div class="sheet" style="--mat: var(--yellow); --r: -1deg">
+              <ul class="facts">
+                <li><b>Lives in</b>Boulder, Colorado</li>
+                <li><b>Works in</b>B2B healthcare SaaS</li>
+                <li><b>Builds for</b>Compliance managers and busy healthcare providers</li>
+                <li><b>Outside of work I love:</b>Pilates, baking, hiking, and reading</li>
+              </ul>
+            </div>
+            <span class="label" style="--lc: var(--blue); --lt: #fff; --lr: 2deg">Materials</span>
+            <div class="sheet" style="--mat: var(--blue); --r: .8deg">
+              <h3>Skills used</h3>
+              <div class="chips">
+                <span class="chip">Product Management</span>
+                <span class="chip" style="--cc:#f9dbd0">Database Design</span>
+                <span class="chip">End-to-End Product Shipping</span>
+                <span class="chip" style="--cc:#f3e5c2">Product Design</span>
+                <span class="chip" style="--cc:#f3e5c2">Triaging</span>
+                <span class="chip" style="--cc:#f3e5c2">UX</span>
+                <span class="chip" style="--cc:#f3e5c2">User Interviews</span>
+                <span class="chip" style="--cc:#f6d6da">Product Marketing</span>
+                <span class="chip">Technical Writing</span>
+                <span class="chip" style="--cc:#f6d6da">B2B SaaS</span>
+                <span class="chip" style="--cc:#f3e5c2">Client Support</span>
+                <span class="chip" style="--cc:#efe7bd">Building with AI</span>
+              </div>
+            </div>
+            <div class="sticky" style="--r: 2deg">Fun fact: I love science fair tri-boards. You may have noticed.</div>
+          </div></div>
+        </div>
+
+        <div class="panel center" data-part="center" data-name="Meet Elise">
+          <div class="face dense"><div class="content">
+            <h2 class="cutout" data-cutout>Elise Morgan</h2>
+            <div class="photo-row">
+              <figure class="polaroid">
+                <img class="img" src="elise.jpg" alt="Elise Morgan smiling, wearing tortoiseshell glasses and a blue blazer" style="display:block; width:100%; height:auto; padding:0; object-fit:cover;">
+                <figcaption>Elise Morgan</figcaption>
+              </figure>
+              <div class="stack">
+                <div class="sheet" style="--mat: var(--blue); --r: .8deg">
+                  <i class="washi" aria-hidden="true"></i>
+                  <h3>Question</h3>
+                  <p class="big">What makes a great product manager?</p>
+                </div>
+                <div class="sheet" style="--mat: var(--red); --r: -.6deg">
+                  <h3>Hypothesis</h3>
+                  <p class="big">One who hears the customer clearly and makes sure the product and its data meet their needs.</p>
+                </div>
+              </div>
+            </div>
+            <span class="label">Procedure</span>
+            <div class="sheet" style="--mat: var(--green); --r: -.4deg">
+              <ol class="timeline">
+                <li><span class="yr">2025 – now</span><div class="role">Sr. Solutions Analyst · TrackMy</div><p>Second promotion. Lead the product work for our core employee health compliance solution, from discovery through release.</p></li>
+                <li><span class="yr">2024 – 2025</span><div class="role">Solutions Analyst · TrackMy</div><p>First promotion. Moved to the product team full-time to help build and launch a new EHR solution for local health departments.</p></li>
+                <li><span class="yr">2023</span><div class="role">Joined TrackMy as Technical Writer</div><p>Wrote both external and internal documentation libraries.</p></li>
+                <li><span class="yr">2017 – 2022</span><div class="role">Co-founder · Chica Chocolate</div><p>Built a herbal chocolate brand with a mission to support women's health.</p></li>
+              </ol>
+            </div>
+            <span class="label" style="--lc: var(--red); --lt: #fff; --lr: 1.5deg">Results</span>
+            <div class="grid3">
+              <div class="sticky" style="--r:-2deg">Led end-to-end shipping of over 20 new features in 2026.</div>
+              <div class="sticky" style="--r:1.5deg">Interviewed users and designed a comprehensive incident and exposure management dashboard for healthcare environments.</div>
+              <div class="sticky" style="--r:-1deg">Translated client needs into real data fields.</div>
+            </div>
+          </div></div>
+        </div>
+
+        <div class="panel wing wing-r" data-part="right" data-name="Conclusion and contact">
+          <div class="face"><div class="content">
+            <span class="label" style="--lr: 2deg">Conclusion</span>
+            <div class="sheet" style="--mat: var(--yellow); --r: 1deg">
+              <p>Shipping over 20 new features in a year leaves little room for rework. That pace depends on in-depth conversations: I start with user interviews, then bring what I learn to engineering, so we build the right solution the first time.</p>
+              <p><b>A great product manager listens, learns, and builds.</b></p>
+            </div>
+            <div class="sticky" style="--r: -1.5deg">“I could cry right now. This is so useful.”<small>Client, Employee Health Manager</small></div>
+            <span class="label" style="--lc: var(--blue); --lt: #fff; --lr: -1.5deg">Contact Me</span>
+            <div class="sheet" style="--mat: var(--blue); --r: -.8deg">
+              <div class="email-row">
+                <span class="email">elise.morgan.ecm@gmail.com</span>
+                <button class="btn copy-btn" type="button">Copy</button>
+              </div>
+              <p style="margin-top:10px">
+                <a href="resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
+              </p>
+              <p>Open to conversations about any product, especially in healthcare and personal finance.</p>
+            </div>
+            <a class="cta" href="https://www.linkedin.com/in/elise-morgan-chica/" target="_blank" rel="noopener">Connect with me on LinkedIn</a>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<nav class="controls" id="controls" aria-label="Science fair navigation">
+  <div class="tabs">
+    <button class="tab" type="button" data-go="0" style="--tc: var(--red)"><span class="n">1</span>Meet Elise</button>
+  </div>
+  <div class="parts">
+    <button class="arrow" id="prev" type="button" aria-label="Previous">←</button>
+    <div class="minimap" role="group" aria-label="Look closer at a panel">
+      <button class="mm mm-l" type="button" data-part="left" aria-label="Left panel">L</button>
+      <button class="mm mm-c" type="button" data-part="center" aria-label="Center panel">CENTER</button>
+      <button class="mm mm-r" type="button" data-part="right" aria-label="Right panel">R</button>
+    </div>
+    <button class="whole" id="whole" type="button">Whole board</button>
+    <button class="arrow" id="next" type="button" aria-label="Next">→</button>
+  </div>
+  <p class="hint" id="hint">Click any panel to look closer.</p>
+</nav>
+
+<div class="reader" id="reader" hidden role="dialog" aria-modal="true" aria-labelledby="reader-title">
+  <div class="reader-bar">
+    <button class="arrow" id="r-prev" type="button" aria-label="Previous">←</button>
+    <strong id="reader-title"></strong>
+    <button class="arrow" id="r-next" type="button" aria-label="Next">→</button>
+    <button class="whole" id="r-close" type="button">Whole board</button>
+  </div>
+  <div class="reader-body" id="reader-body"></div>
+</div>
+
+<script>
+(function () {
+  // ---- cut-out letters on colored paper ----
+  var tiles = [["var(--red)", "#fff"]];
+  document.querySelectorAll("[data-cutout]").forEach(function (el) {
+    var text = el.textContent.trim(), n = 0;
+    el.setAttribute("aria-label", text);
+    el.textContent = "";
+    text.split(" ").forEach(function (word) {
+      var w = document.createElement("span");
+      w.className = "word"; w.setAttribute("aria-hidden", "true");
+      Array.from(word).forEach(function (ch) {
+        var s = document.createElement("span"), k = (n * 7 + 3) % 11, t = tiles[n % tiles.length];
+        s.textContent = ch.toUpperCase();
+        s.style.setProperty("--c", t[0]); s.style.setProperty("--lt", t[1]);
+        s.style.setProperty("--r", ((k - 5) * 1.1).toFixed(1) + "deg");
+        s.style.setProperty("--y", ((k % 3) - 1) * 3 + "px");
+        w.appendChild(s); n++;
+      });
+      el.appendChild(w);
+    });
+  });
+
+  // ---- geometry (world pixels) ----
+  var W = 1500, H = 1125, GAP = 300, M = 120, WING = 375, CEN = 750;
+  var IDS = ["me"], NB = IDS.length;
+  var PARTS = ["whole", "left", "center", "right"];
+  var PART_NAMES = { left: "Left panel", center: "Center", right: "Right panel" };
+  function bx(i) { return M + i * (W + GAP); }
+  function rectFor(b, part) {
+    if (b < 0) return { x: M - 60, y: -60, w: NB * W + (NB - 1) * GAP + 120, h: H + 260 };
+    var x = bx(b);
+    if (part === "left") return { x: x, y: 0, w: WING, h: H };
+    if (part === "center") return { x: x + WING, y: 0, w: CEN, h: H };
+    if (part === "right") return { x: x + WING + CEN, y: 0, w: WING, h: H };
+    return { x: x - 50, y: -40, w: W + 100, h: H + 230 };
+  }
+
+  var stage = document.getElementById("stage"), world = document.getElementById("world");
+  var boards = Array.from(document.querySelectorAll(".board"));
+  var reader = document.getElementById("reader"), readerBody = document.getElementById("reader-body");
+  var state = { b: 0, part: "whole" };
+  var mqNarrow = window.matchMedia("(max-width: 760px)");
+  var mqReduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  function baseHeight() {
+    var h = window.innerHeight - document.getElementById("top").offsetHeight - document.getElementById("controls").offsetHeight;
+    return Math.max(320, h);
+  }
+
+  function frame() {
+    var r = rectFor(state.b, state.part);
+    var SW = stage.clientWidth, base = baseHeight(), s, sh, ty;
+    var zoomedPanel = state.b >= 0 && state.part !== "whole";
+    if (zoomedPanel && !mqNarrow.matches) {
+      // lean in: panel near actual size, page scrolls if it is taller than the screen
+      s = Math.min((SW - 48) / r.w, 1.1);
+      var need = r.h * s + 48;
+      sh = Math.max(base, need);
+      ty = need <= base ? (sh - r.h * s) / 2 - r.y * s : 24 - r.y * s;
+    } else {
+      s = Math.min((SW - 32) / r.w, (base - 24) / r.h);
+      sh = base;
+      ty = (sh - r.h * s) / 2 - r.y * s;
+    }
+    var tx = (SW - r.w * s) / 2 - r.x * s;
+    stage.style.height = sh + "px";
+    world.style.transform = "translate(" + tx.toFixed(1) + "px," + ty.toFixed(1) + "px) scale(" + s.toFixed(4) + ")";
+    world.dataset.mode = state.b < 0 ? "fair" : (state.part === "whole" ? "board" : "panel");
+    boards.forEach(function (bd, i) {
+      bd.dataset.focus = (i === state.b) ? state.part : "whole";
+      bd.querySelectorAll(".panel").forEach(function (p) {
+        p.classList.toggle("is-focus", i === state.b && p.dataset.part === state.part);
+      });
+    });
+  }
+
+  function updateControls() {
+    document.querySelectorAll(".tab").forEach(function (t) {
+      t.setAttribute("aria-current", +t.dataset.go === state.b ? "true" : "false");
+    });
+    document.querySelectorAll(".minimap .mm").forEach(function (m) {
+      m.disabled = state.b < 0;
+      m.setAttribute("aria-pressed", m.dataset.part === state.part && state.b >= 0 ? "true" : "false");
+    });
+    document.getElementById("whole").disabled = state.b < 0 || state.part === "whole";
+    var hint = document.getElementById("hint");
+    var tap = mqNarrow.matches ? "Tap" : "Click";
+    if (state.b < 0) hint.textContent = tap + " a board to walk up to it.";
+    else if (state.part === "whole") hint.textContent = tap + " any panel to look closer.";
+    else hint.textContent = mqNarrow.matches ? "" : "Press Esc or Whole board to step back. Arrows move to the next panel.";
+  }
+
+  function openReader() {
+    var p = boards[state.b].querySelector('.panel[data-part="' + state.part + '"]');
+    var face = p.querySelector(".face").cloneNode(true);
+    readerBody.innerHTML = "";
+    readerBody.appendChild(face);
+    document.getElementById("reader-title").textContent = "Board " + (state.b + 1) + " · " + p.dataset.name;
+    reader.hidden = false;
+    reader.scrollTop = 0;
+    document.body.style.overflow = "hidden";
+  }
+  function closeReader() {
+    if (reader.hidden) return;
+    reader.hidden = true;
+    document.body.style.overflow = "";
+  }
+
+  var readerTimer = null;
+  function go(b, part, opts) {
+    opts = opts || {};
+    var wasPanel = state.b >= 0 && state.part !== "whole";
+    state.b = b; state.part = b < 0 ? "whole" : part;
+    clearTimeout(readerTimer);
+    if (mqNarrow.matches && state.part !== "whole") {
+      frame();
+      if (!reader.hidden || opts.instant || mqReduce.matches) openReader();
+      else readerTimer = setTimeout(openReader, 700);
+    } else {
+      closeReader();
+      frame();
+      var nowPanel = state.b >= 0 && state.part !== "whole";
+      if (nowPanel) window.scrollTo({ top: Math.max(0, stage.offsetTop - 8), behavior: mqReduce.matches ? "auto" : "smooth" });
+      else if (wasPanel) window.scrollTo({ top: 0, behavior: mqReduce.matches ? "auto" : "smooth" });
+    }
+    updateControls();
+    var name = b < 0 ? "fair" : IDS[b] + (state.part === "whole" ? "" : "-" + state.part);
+    try { history.replaceState(null, "", "#" + name); } catch (e) {}
+  }
+
+  // tour order: whole board, left, center, right, then the next board
+  function step(dir) {
+    var steps = [];
+    for (var b = 0; b < NB; b++) PARTS.forEach(function (p) { steps.push([b, p]); });
+    var i = state.b < 0 ? -1 : steps.findIndex(function (s) { return s[0] === state.b && s[1] === state.part; });
+    var n = (i + dir + steps.length) % steps.length;
+    if (i < 0 && dir < 0) n = steps.length - 1;
+    go(steps[n][0], steps[n][1]);
+  }
+  function back() {
+    if (state.b >= 0 && state.part !== "whole") go(state.b, "whole");
+  }
+
+  // clicks on the boards: look closer instead of following links until you are zoomed in
+  world.addEventListener("click", function (e) {
+    var tent = e.target.closest("[data-tent]");
+    if (tent) { go(+tent.dataset.tent, "whole"); return; }
+    var bd = e.target.closest(".board");
+    if (!bd) return;
+    var bi = +bd.dataset.i;
+    if (state.b < 0) { e.preventDefault(); e.stopPropagation(); go(bi, "whole"); return; }
+    var panel = e.target.closest(".panel");
+    if (!panel) return;
+    var part = panel.dataset.part;
+    var focused = state.b === bi && state.part === part;
+    if (!focused || mqNarrow.matches) {
+      e.preventDefault(); e.stopPropagation();
+      go(bi, part);
+    }
+  }, true);
+
+  document.querySelectorAll(".tab").forEach(function (t) { t.addEventListener("click", function () { go(+t.dataset.go, "whole"); }); });
+  document.querySelectorAll(".minimap .mm").forEach(function (m) { m.addEventListener("click", function () { if (state.b >= 0) go(state.b, m.dataset.part); }); });
+  document.getElementById("whole").addEventListener("click", function () { go(state.b, "whole"); });
+  document.getElementById("prev").addEventListener("click", function () { step(-1); });
+  document.getElementById("next").addEventListener("click", function () { step(1); });
+  document.getElementById("r-prev").addEventListener("click", function () { step(-1); });
+  document.getElementById("r-next").addEventListener("click", function () { step(1); });
+  document.getElementById("r-close").addEventListener("click", function () { go(state.b, "whole"); });
+  document.addEventListener("keydown", function (e) {
+    if (e.target.closest && e.target.closest("input, textarea")) return;
+    if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
+    else if (e.key === "Escape") back();
+  });
+
+  // swipe on phones (board view only; the reader scrolls)
+  var sx = null, sy = null;
+  stage.addEventListener("touchstart", function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  stage.addEventListener("touchend", function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      var nb = state.b < 0 ? 0 : (state.b + (dx < 0 ? 1 : -1) + NB) % NB;
+      go(nb, "whole");
+    }
+    sx = null;
+  });
+
+  // copy email (works on the board and in the reader copy)
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest(".copy-btn");
+    if (!btn) return;
+    var em = btn.parentNode.querySelector(".email");
+    function done() { btn.textContent = "Copied"; setTimeout(function () { btn.textContent = "Copy"; }, 1600); }
+    function fallback() {
+      var r = document.createRange(); r.selectNodeContents(em);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      btn.textContent = "Press Ctrl+C";
+    }
+    try { navigator.clipboard.writeText(em.textContent).then(done, fallback); } catch (err) { fallback(); }
+  });
+
+  function fromHash() {
+    var h = (location.hash || "").slice(1);
+    if (h === "fair") { go(-1, "whole", { instant: true }); return; }
+    var bits = h.split("-"), b = IDS.indexOf(bits[0]);
+    if (b < 0) return;
+    var part = PARTS.indexOf(bits[1]) > 0 ? bits[1] : "whole";
+    go(b, part, { instant: true });
+  }
+
+  // first frame without animation
+  world.style.transition = "none";
+  frame(); updateControls(); fromHash();
+  void world.offsetWidth;
+  requestAnimationFrame(function () { world.style.transition = ""; });
+
+  window.addEventListener("hashchange", fromHash);
+  var rt;
+  window.addEventListener("resize", function () {
+    clearTimeout(rt);
+    rt = setTimeout(function () {
+      if (!mqNarrow.matches) closeReader();
+      world.style.transition = "none"; frame(); updateControls();
+      void world.offsetWidth; world.style.transition = "";
+    }, 120);
+  });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(frame);
+})();
+</script>
+</body>
+</html>
